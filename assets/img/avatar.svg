@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Stylized avatar placeholder for Siham Desta">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1a2e"/>
+      <stop offset="1" stop-color="#0f0f1a"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6c63ff"/>
+      <stop offset="0.5" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#6c63ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6c63ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <rect width="400" height="400" fill="url(#halo)"/>
+
+  <!-- code brackets decoration -->
+  <text x="52" y="92" font-family="Fira Code, monospace" font-size="34" fill="#6c63ff" opacity="0.8">&lt;</text>
+  <text x="316" y="330" font-family="Fira Code, monospace" font-size="34" fill="#00d4ff" opacity="0.8">/&gt;</text>
+
+  <!-- head -->
+  <circle cx="200" cy="150" r="62" fill="none" stroke="url(#acc)" stroke-width="4"/>
+  <circle cx="200" cy="150" r="50" fill="#6c63ff" opacity="0.14"/>
+
+  <!-- shoulders -->
+  <path d="M95 335c0-58 47-95 105-95s105 37 105 95" fill="none" stroke="url(#acc)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M95 335c0-58 47-95 105-95s105 37 105 95" fill="#6c63ff" opacity="0.1"/>
+
+  <!-- monogram -->
+  <text x="200" y="252" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800"
+        fill="url(#acc)" text-anchor="middle">SD</text>
+  <text x="200" y="286" font-family="Fira Code, monospace" font-size="16"
+        fill="#94a3b8" text-anchor="middle">siham desta</text>
+</svg>

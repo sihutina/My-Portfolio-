@@ -1,0 +1,708 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Siham Desta - Junior Software Developer and Software Engineering student portfolio." />
+  <meta name="author" content="Siham Desta" />
+  <title>Siham Desta | Junior Software Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236c63ff'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230f0f1a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='url(%23g)' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Particle background canvas (decorative) -->
+  <canvas id="tsparticles" aria-hidden="true"></canvas>
+
+  <!-- Loader screen -->
+  <div class="loader-screen" id="loader" role="status" aria-label="Loading portfolio">
+    <div class="loader-ring"></div>
+    <p class="loader-text font-mono">LOADING...</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav glass" id="navbar">
+    <nav class="nav-inner container" aria-label="Main navigation">
+      <a href="#hero" class="logo" aria-label="Siham Desta - home">
+        Siham<span class="gradient-text">.</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="#hero">Home</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#services">Services</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <a class="btn-primary nav-cv" href="assets/cv/Siham_Desta_CV.pdf" download="Siham_Desta_CV.pdf">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex-shrink:0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download CV</span>
+        </a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile drawer menu -->
+  <div class="menu-overlay" id="menu-overlay" hidden></div>
+  <aside class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <button class="menu-close" id="menu-close" type="button" aria-label="Close menu">&times;</button>
+    <a class="nav-link mobile-link" href="#hero">Home</a>
+    <a class="nav-link mobile-link" href="#about">About</a>
+    <a class="nav-link mobile-link" href="#skills">Skills</a>
+    <a class="nav-link mobile-link" href="#projects">Projects</a>
+    <a class="nav-link mobile-link" href="#experience">Experience</a>
+    <a class="nav-link mobile-link" href="#services">Services</a>
+    <a class="nav-link mobile-link" href="#contact">Contact</a>
+    <a class="btn-primary mobile-cv" href="assets/cv/Siham_Desta_CV.pdf" download="Siham_Desta_CV.pdf">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex-shrink:0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Download CV</span>
+    </a>
+    <div class="mobile-socials" id="mobile-socials"></div>
+  </aside>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero section" id="hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge reveal">
+            <span class="badge-dot"></span> Available for Internships
+          </span>
+          <h1 class="hero-name hero-name-shadow reveal reveal-delay-1">Siham <span class="gradient-text">Desta</span></h1>
+          <div class="hero-titles reveal reveal-delay-2" aria-label="Professional titles">
+          <span class="hero-typewriter" id="hero-typewriter"></span><span class="hero-cursor" aria-hidden="true">|</span>
+        </div>
+          <div class="hero-chips reveal reveal-delay-3">
+            <span class="tag">Junior Software Developer</span>
+            <span class="tag">Software Engineering Student</span>
+            <span class="tag">Continuous Learner</span>
+          </div>
+          <p class="hero-summary reveal reveal-delay-3">
+            I am a Software Engineering student and a motivated junior developer who enjoys
+            building clean, responsive web interfaces while steadily learning backend development.
+          </p>
+          <div class="hero-actions reveal reveal-delay-4">
+            <a class="btn-primary" href="#projects"><span>Explore My Work</span></a>
+            <a class="btn-outline" href="#contact">Let's Connect</a>
+          </div>
+          <div class="hero-socials reveal reveal-delay-4" id="hero-socials"></div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2">
+          <div class="avatar-ring">
+            <img src="assets/img/PIC3.jpg" alt="Photo of Siham Desta" width="320" height="320" />
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-down font-mono" href="#about" aria-label="Scroll to the About section">
+        SCROLL DOWN
+        <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">GET TO KNOW ME</p>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">A short introduction to who I am and what drives me</p>
+        </div>
+
+        <div class="about-v2-grid reveal">
+
+          <!-- ═══ LEFT COLUMN ═══ -->
+          <div class="about-v2-left">
+
+            <!-- Photo card -->
+            <div class="about-v2-photo-card glass-card">
+               Replace the placeholder below with:
+                   <img src="assets/img/pic2.jpg" alt="Siham Desta" />
+                   
+              <!-- <div class="about-v2-photo-placeholder">
+                <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+                <span class="font-mono">Your photo here</span>
+              </div> -->
+              <!-- Name + role overlay at bottom -->
+              <!-- <div class="about-v2-photo-overlay">
+                <span class="about-v2-photo-name">Siham Desta</span>
+                <span class="about-v2-photo-role gradient-text">Junior Software Developer</span>
+                <span class="about-v2-available">
+                  <span class="badge-dot"></span> Available
+                </span>
+              </div> -->
+            </div>
+
+            <!-- Stats row -->
+            <div class="about-v2-stats">
+              <div class="about-v2-stat glass-card">
+                <span class="about-v2-stat-value gradient-text">1+</span>
+                <span class="about-v2-stat-label">Years Exp.</span>
+              </div>
+              <div class="about-v2-stat glass-card">
+                <span class="about-v2-stat-value gradient-text"><span class="counter" data-target="6">0</span>+</span>
+                <span class="about-v2-stat-label">Projects</span>
+              </div>
+              <div class="about-v2-stat glass-card">
+                <span class="about-v2-stat-value gradient-text"><span class="counter" data-target="10">0</span>+</span>
+                <span class="about-v2-stat-label">Technologies</span>
+              </div>
+              <div class="about-v2-stat glass-card">
+                <span class="about-v2-stat-value gradient-text">BSc</span>
+                <span class="about-v2-stat-label">Degree</span>
+              </div>
+            </div>
+
+            <!-- Skill highlights -->
+            <div class="about-v2-highlights">
+              <div class="about-v2-highlight glass-card">
+                <span class="about-v2-hl-icon">&#60;/&#62;</span>
+                <div>
+                  <p class="about-v2-hl-title">Clean Code</p>
+                  <p class="about-v2-hl-sub">Readable, structured, well-documented code.</p>
+                </div>
+              </div>
+              <div class="about-v2-highlight glass-card">
+                <span class="about-v2-hl-icon">&#127775;</span>
+                <div>
+                  <p class="about-v2-hl-title">UI/UX Focus</p>
+                  <p class="about-v2-hl-sub">Beautiful and intuitive interfaces.</p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /left -->
+
+          <!-- ═══ RIGHT COLUMN ═══ -->
+          <div class="about-v2-right">
+
+            <h3 class="about-v2-heading">
+              Passionate Developer &amp; <span class="gradient-text">Creative Thinker</span>
+            </h3>
+
+            <p class="about-v2-bio">
+              I am Siham Desta, a Software Engineering student and junior developer excited
+              about building modern web applications. I focus on clean, responsive interfaces
+              and steadily learning both frontend and backend development.
+            </p>
+
+            <div class="about-extra" id="about-extra">
+              <p class="about-v2-bio" style="margin-top:0.75rem;">
+                I describe myself as a beginner with solid foundations: I understand how web
+                pages are structured, I can style responsive layouts, and I am comfortable
+                reading and debugging my own code. Every week I add something new through
+                coursework, personal projects, and continuous self-review.
+              </p>
+              <p class="about-v2-bio" style="margin-top:0.75rem;">
+                What I offer is curiosity, discipline, and steady progress. I am looking for
+                internships and junior roles where I can contribute to real projects and keep
+                growing one commit at a time.
+              </p>
+            </div>
+
+            <button class="btn-learn-more" id="about-toggle" type="button" aria-expanded="false" aria-controls="about-extra">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              <span>Learn More</span>
+            </button>
+
+            <!-- Info cards 2x2 grid -->
+            <div class="about-v2-info-grid">
+              <div class="about-v2-info-card glass-card">
+                <span class="about-v2-info-icon">&#128100;</span>
+                <div>
+                  <p class="about-v2-info-label font-mono">NAME</p>
+                  <p class="about-v2-info-value">Siham Desta</p>
+                </div>
+              </div>
+              <div class="about-v2-info-card glass-card">
+                <span class="about-v2-info-icon">&#9993;</span>
+                <div>
+                  <p class="about-v2-info-label font-mono">EMAIL</p>
+                  <a class="about-v2-info-value info-link" href="mailto:siham1433.2401@gmail.com">siham1433.2401@gmail.com</a>
+                </div>
+              </div>
+              <div class="about-v2-info-card glass-card">
+                <span class="about-v2-info-icon">&#128205;</span>
+                <div>
+                  <p class="about-v2-info-label font-mono">LOCATION</p>
+                  <p class="about-v2-info-value">Dessie, Ethiopia</p>
+                </div>
+              </div>
+              <div class="about-v2-info-card glass-card">
+                <span class="about-v2-info-icon">&#10003;</span>
+                <div>
+                  <p class="about-v2-info-label font-mono">STATUS</p>
+                  <p class="about-v2-info-value text-green">Available</p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /right -->
+        </div><!-- /about-v2-grid -->
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">WHAT I KNOW</p>
+          <h2 class="section-title"><span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">Technologies I practice with as a growing junior developer</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card skill-card reveal reveal-left">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">&#127760;</span>
+              <div>
+                <h3 class="skill-card-title">Frontend</h3>
+                <p class="skill-card-sub">Interfaces I can build and style today</p>
+              </div>
+            </div>
+            <div class="skill-list">
+              <div class="skill">
+                <div class="skill-row"><span>HTML</span><span class="font-mono">80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-row"><span>CSS</span><span class="font-mono">70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-row"><span>JavaScript</span><span class="font-mono">55%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="55"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-row"><span>React</span><span class="font-mono">45%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="45"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal reveal-right">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">&#128736;</span>
+              <div>
+                <h3 class="skill-card-title">Backend</h3>
+                <p class="skill-card-sub">Server-side foundations I am developing</p>
+              </div>
+            </div>
+            <div class="skill-list">
+              <div class="skill">
+                <div class="skill-row"><span>PHP</span><span class="font-mono">50%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="50"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-row"><span>Laravel</span><span class="font-mono">40%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="40"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-row"><span>MySQL</span><span class="font-mono">45%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-level="45"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="familiar-title font-mono tracking-widest">ALSO FAMILIAR WITH</h3>
+          <div class="tag-row">
+            
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Clean Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">MY WORK</p>
+          <h2 class="section-title"><span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">A selection of my learning and practice projects</p>
+        </div>
+
+        <div class="filter-row reveal" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
+          <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+        </div>
+
+        <!-- Cards are rendered from the PROJECTS array in js/main.js -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION & EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">MY JOURNEY</p>
+          <h2 class="section-title">Exper<span class="gradient-text">ience</span></h2>
+          <p class="section-subtitle">My academic background and the roles I have worked in so far</p>
+        </div>
+
+        <div class="exp-timeline">
+          <div class="exp-line" aria-hidden="true"></div>
+
+          <!-- ── Education ── -->
+          <article class="exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-card glass-card">
+              <div class="exp-header">
+                <div class="exp-title-group">
+                  <span class="exp-icon" aria-hidden="true">🎓</span>
+                  <h3 class="exp-title">Software Engineering Student</h3>
+                </div>
+                <span class="exp-date font-mono">2016 &ndash; Present</span>
+              </div>
+              <p class="exp-desc">
+                Studying Software Engineering at Wollo University, KIOT. Focused on programming
+                fundamentals, data structures, algorithms, databases, and web technologies.
+                Practicing continuously through coursework and personal coding projects, gradually
+                turning that work into portfolio-level output.
+              </p>
+              <div class="tag-row exp-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Laravel</span>
+                <span class="tag">MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── Full Stack Developer ── -->
+          <article class="exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-card glass-card">
+              <div class="exp-header">
+                <div class="exp-title-group">
+                  <span class="exp-icon" aria-hidden="true">🧰</span>
+                  <h3 class="exp-title">Full Stack Developer</h3>
+                </div>
+                <span class="exp-date font-mono">2018 &ndash; Present</span>
+              </div>
+              <p class="exp-desc">
+                Worked as an intermediate full-stack developer, building and maintaining web
+                applications, handling both frontend and backend tasks, and collaborating with
+                the team to improve system performance and user experience.
+              </p>
+              <div class="tag-row exp-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Javascript</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">React</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Laravel</span>
+                <span class="tag">Mysql</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── Frontend Developer ── -->
+          <article class="exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-card glass-card">
+              <div class="exp-header">
+                <div class="exp-title-group">
+                  <span class="exp-icon" aria-hidden="true">🖥️</span>
+                  <h3 class="exp-title">Frontend Developer</h3>
+                </div>
+                <span class="exp-date font-mono">2018 &ndash; Present</span>
+              </div>
+              <p class="exp-desc">
+                Built responsive web applications for clients. Specialized in React and modern
+                CSS, improving user engagement by 35% through performance optimizations.
+              </p>
+              <div class="tag-row exp-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Javascript</span>
+                <span class="tag">React</span>
+                <span class="tag">Tailwind</span>
+                <span class="tag">Bootstrap</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ── Software Engineer ── -->
+          <article class="exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-card glass-card">
+              <div class="exp-header">
+                <div class="exp-title-group">
+                  <span class="exp-icon" aria-hidden="true">🚀</span>
+                  <h3 class="exp-title">Software Engineer</h3>
+                </div>
+                <span class="exp-date font-mono">2018 &ndash; Present</span>
+              </div>
+              <p class="exp-desc">
+                Worked as an intermediate software developer, developing and maintaining web
+                features, collaborating with team members on projects, and improving software
+                performance and user experience.
+              </p>
+              <div class="tag-row exp-tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+                <span class="tag">PHP</span>
+                <span class="tag">Laravel</span>
+                <span class="tag">REST APIs</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">WHAT I OFFER</p>
+          <h2 class="section-title">Ser<span class="gradient-text">vices</span></h2>
+          <p class="section-subtitle">Junior-level services I can deliver while I keep learning</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">&#128187;</span>
+            <h3 class="service-title">Frontend Development</h3>
+            <p class="service-desc">
+              Clean, responsive web interfaces built with HTML, CSS, JavaScript and React,
+              following accessibility basics and mobile-first layouts.
+            </p>
+            <div class="tag-row">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">React</span>
+            </div>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">&#128190;</span>
+            <h3 class="service-title">Backend Basics</h3>
+            <p class="service-desc">
+              Simple server-side features and data handling with PHP and Laravel, including basic
+              routing, forms, and database operations with MySQL.
+            </p>
+            <div class="tag-row">
+              <span class="tag">PHP</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">MySQL</span>
+            </div>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">&#128241;</span>
+            <h3 class="service-title">Responsive Web Design</h3>
+            <p class="service-desc">
+              Layouts that adapt gracefully to phones, tablets and desktops using modern CSS
+              techniques such as Flexbox, Grid and relative units.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Flexbox / Grid</span>
+              <span class="tag">Mobile-first</span>
+            </div>
+          </article>
+
+          <article class="glass-card service-card reveal">
+            <span class="service-icon" aria-hidden="true">&#128276;</span>
+            <h3 class="service-title">Collaboration &amp; Version Control</h3>
+            <p class="service-desc">
+              Comfortable Git and GitHub workflows: branching, meaningful commits, pull requests
+              and working from issues on shared learning projects.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Team projects</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- CTA banner -->
+        <div class="cta-banner glass-card reveal">
+          <div>
+            <h3 class="cta-title">Ready to start your project?</h3>
+            <p class="cta-sub">Let's work together, or simply say hello.</p>
+          </div>
+          <a class="btn-primary" href="#contact"><span>Hire Me</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label font-mono tracking-widest">GET IN TOUCH</p>
+          <h2 class="section-title">Con<span class="gradient-text">nect</span></h2>
+          <p class="section-subtitle">
+            Have a project in mind, an internship opportunity, or just a question? Let's talk.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal reveal-left">
+            <h3 class="contact-info-title">Let's build something great together</h3>
+            <p class="contact-info-text">
+              I am always open to discussing junior roles, internships, learning collaborations,
+              or feedback on my projects. The fastest way to reach me is email.
+            </p>
+
+            <a class="contact-card glass-card" href="mailto:siham1433.2401@gmail.com">
+              <span class="contact-icon" aria-hidden="true">&#9993;</span>
+              <span class="contact-meta">
+                <span class="contact-label font-mono">Email</span>
+                <span class="contact-value">siham1433.2401@gmail.com</span>
+                 <span class=""></span>
+              </span>
+            </a>
+
+            <!-- Social links are rendered from CONFIG in js/main.js.
+                 Replace the placeholder URLs there with your real profile links. -->
+            <div id="contact-social-cards">
+              <a class="contact-card glass-card" href="https://github.com/sihutina" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.08.79 2.18v3.23c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+                <span class="contact-meta">
+                  <span class="contact-label font-mono">GitHub</span>
+                  <span class="contact-value">github.com/sihutina</span>
+                </span>
+              </a>
+              <a class="contact-card glass-card" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg></span>
+                <span class="contact-meta">
+                  <span class="contact-label font-mono">LinkedIn</span>
+                  <span class="contact-value">linkedin.com</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="contact-card glass-card is-static">
+              <span class="contact-icon" aria-hidden="true">&#128205;</span>
+              <span class="contact-meta">
+                <span class="contact-label font-mono">Location</span>
+                <span class="contact-value">Dessie, Ethiopia</span>
+              </span>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal reveal-right" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cf-name">Your Name</label>
+                <input class="form-input" id="cf-name" name="name" type="text"
+                       placeholder="Your name" autocomplete="name" required minlength="2" />
+                <p class="form-error" data-error-for="cf-name"></p>
+              </div>
+              <div class="form-field">
+                <label for="cf-email">Email Address</label>
+                <input class="form-input" id="cf-email" name="email" type="email"
+                       placeholder="siham1433.2401@gmail.com" autocomplete="email" required />
+                <p class="form-error" data-error-for="cf-email"></p>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cf-subject">Subject</label>
+              <input class="form-input" id="cf-subject" name="subject" type="text"
+                     placeholder="What is this about?" required minlength="3" />
+              <p class="form-error" data-error-for="cf-subject"></p>
+            </div>
+            <div class="form-field">
+              <label for="cf-message">Message</label>
+              <textarea class="form-input" id="cf-message" name="message" rows="6"
+                        placeholder="Tell me about your project or idea..." required minlength="10"></textarea>
+              <p class="form-error" data-error-for="cf-message"></p>
+            </div>
+            <button class="btn-primary form-submit" type="submit"><span>Send Message</span></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-hint">
+              Sending opens your email app with the message pre-filled and addressed to
+              siham1433.2401@gmail.com.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">Siham<span class="gradient-text">.</span></a>
+        <p class="footer-tagline">
+          Junior Software Developer and Software Engineering student, building one clean
+          project at a time.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h4 class="footer-heading font-mono tracking-widest">QUICK LINKS</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <h4 class="footer-heading font-mono tracking-widest">FIND ME ON</h4>
+        <div class="footer-socials" id="footer-socials"></div>
+        <a class="footer-mail font-mono" href="mailto:siham1433.2401@gmail.com">siham1433.2401@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="footer-year">2025</span> Siham Desta. All rights reserved.</p>
+        <p class="font-mono">Designed &amp; built by Siham Desta</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="text-align:center;padding:2rem;">
+      This portfolio needs JavaScript for the projects list and the contact form.
+    </p>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
